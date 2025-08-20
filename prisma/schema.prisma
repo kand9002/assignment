@@ -14,9 +14,11 @@ datasource db {
 }
 
 model Product {
-  id      Int      @id @default(autoincrement())
-  name    String
-  colours ProductColour[]
+  id            Int            @id @default(autoincrement())
+  name          String
+  productType   ProductType    @relation(fields: [productTypeId], references: [id])
+  productTypeId Int
+  colours       ProductColour[]
 }
 
 model Colour {
@@ -37,4 +39,5 @@ model ProductColour {
 model ProductType {
   id       Int      @id @default(autoincrement())
   name     String
+  products Product[]
 }
