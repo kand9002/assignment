@@ -16,3 +16,19 @@ export const createProductSchema = [
     .custom((ids) => ids.every(Number.isInteger))
     .withMessage("Colour ids must be integers"),
 ];
+
+
+export function productResponseSchema(product) {
+  return {
+    id: product.id,
+    name: product.name,
+    productType: {
+      id: product.productType.id,
+      name: product.productType.name,
+    },
+    colours: product.colours.map((c) => ({
+      id: c.colour.id,
+      name: c.colour.name,
+    })),
+  };
+}

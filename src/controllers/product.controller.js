@@ -1,29 +1,34 @@
 import * as ProductService from "../services/product.service.js";
+import { productResponseSchema } from '../schemas/product.schema.js';
 
 export async function createProduct(req, res) {
-  const { name, productTypeId, colourIds } = req.body;
-
   try {
+    const { name, productTypeId, colourIds } = req.body;
     const product = await ProductService.createProduct({ name, productTypeId, colourIds });
-    res.status(201).json(product);
+
+    const response = productResponseSchema(product);
+    res.status(201).json(response);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
 }
 
 export async function getProducts(req, res) {
-  const products = await ProductService.listProducts();
-  res.json(products);
+  try {
+    const products = await ProductService.getProductsList();
+
+    const response = products.map(productResponseSchema);
+    res.json(response);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch products' });
+  }
 }
 
 export async function getProduct(req, res) {
   const product = await ProductService.getProductById(req.params.id);
   if (!product) return res.status(404).json({ error: "Product not found" });
 
-  res.json({
-    id: product.id,
-    name: product.name,
-    productType: product.productType.name,
-    colours: product.colours.map((c) => c.colour.name),
-  });
+  const response = productResponseSchema(product);
+  res.json(response);
 }

@@ -38,9 +38,16 @@ export async function createProduct({ name, productTypeId, colourIds }) {
   return product;
 }
 
-export async function listProducts() {
+export async function getProductsList() {
   return prisma.product.findMany({
-    select: { id: true, name: true },
+    include: {
+      productType: true,
+      colours: {
+        include: {
+          colour: true,
+        },
+      },
+    },
   });
 }
 
