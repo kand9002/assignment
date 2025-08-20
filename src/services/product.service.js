@@ -60,3 +60,10 @@ export async function getProductById(id) {
     },
   });
 }
+
+export async function getProductTypeList() {
+  return prisma.productType.findMany({
+    select: { id: true, name: true },
+  });
+}
+

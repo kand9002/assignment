@@ -32,3 +32,14 @@ export async function getProduct(req, res) {
   const response = productResponseSchema(product);
   res.json(response);
 }
+
+export async function getProductTypes(req, res) {
+  try {
+    const productTypes = await ProductService.getProductTypeList();
+
+    res.json(productTypes);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch products' });
+  }
+}
