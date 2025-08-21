@@ -38,7 +38,7 @@ export async function createProduct({ name, productTypeId, colourIds }) {
   return product;
 }
 
-export async function getProductsList() {
+export async function getProductsList(page, limit) {
   return prisma.product.findMany({
     include: {
       productType: true,
@@ -51,6 +51,8 @@ export async function getProductsList() {
     orderBy: {
       id: "desc",
     },
+    take: limit,
+    skip: (page - 1) * limit,
   });
 }
 

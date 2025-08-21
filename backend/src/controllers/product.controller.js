@@ -15,7 +15,10 @@ export async function createProduct(req, res) {
 
 export async function getProducts(req, res) {
   try {
-    const products = await ProductService.getProductsList();
+    const limit = parseInt(req.query.limit) || 10;
+    const page = parseInt(req.query.page) || 1;
+    
+    const products = await ProductService.getProductsList(page, limit);
 
     const response = products.map(productResponseSchema);
     res.json(response);
