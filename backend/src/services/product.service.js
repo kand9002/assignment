@@ -48,6 +48,9 @@ export async function getProductsList() {
         },
       },
     },
+    orderBy: {
+      id: "desc",
+    },
   });
 }
 
